@@ -30,6 +30,10 @@ function updateTimer() {
 
 startBtn.addEventListener("click", function () {
 
+  if(interval !== null) {
+    return;
+  }
+
   interval = setInterval(function () {
 
     time--;
@@ -51,6 +55,7 @@ startBtn.addEventListener("click", function () {
 resetBtn.addEventListener("click", function () {
 
   clearInterval(interval);
+  interval = null;
 
   time = 25 * 60;
 
@@ -61,5 +66,6 @@ resetBtn.addEventListener("click", function () {
 pauseBtn.addEventListener("click", function() {
 
   clearInterval(interval);
+  interval = null;
 
 });

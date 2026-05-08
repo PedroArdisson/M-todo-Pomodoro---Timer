@@ -57,3 +57,9 @@ resetBtn.addEventListener("click", function () {
   updateTimer();
 
 });
+
+pauseBtn.addEventListener("click", function() {
+
+  clearInterval(interval);
+
+});

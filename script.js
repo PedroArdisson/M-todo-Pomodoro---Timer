@@ -4,7 +4,7 @@ const startBtn = document.getElementById("start");
 const pauseBtn = document.getElementById("pause");
 const resetBtn = document.getElementById("reset");
 
-let time = 25 * 60;
+let time = 25*60;
 
 let interval = null;
 
@@ -36,6 +36,24 @@ startBtn.addEventListener("click", function () {
 
     updateTimer();
 
+    if (time <= 0) {
+
+      clearInterval(interval);
+
+      alert("Tempo finalizado.");
+
+    }
+
   }, 1000);
+
+});
+
+resetBtn.addEventListener("click", function () {
+
+  clearInterval(interval);
+
+  time = 25 * 60;
+
+  updateTimer();
 
 });

@@ -1,0 +1,41 @@
+const timer = document.getElementById("timer");
+
+const startBtn = document.getElementById("start");
+const pauseBtn = document.getElementById("pause");
+const resetBtn = document.getElementById("reset");
+
+let time = 25 * 60;
+
+let interval = null;
+
+function updateTimer() {
+
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+
+  if (minutes < 10) {
+    minutes = "0" + minutes;
+  } else {
+    minutes = minutes;
+  }
+
+  if (seconds < 10) {
+    seconds = "0" + seconds;
+  } else {
+    seconds = seconds;
+  }
+
+  timer.innerText = `${minutes}:${seconds}`;
+}
+
+startBtn.addEventListener("click", function () {
+
+  interval = setInterval(function () {
+
+    time--;
+
+    updateTimer();
+
+  }, 1000);
+
+});

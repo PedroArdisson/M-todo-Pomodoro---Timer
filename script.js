@@ -3,8 +3,12 @@ const timer = document.getElementById("timer");
 const startBtn = document.getElementById("start");
 const pauseBtn = document.getElementById("pause");
 const resetBtn = document.getElementById("reset");
+const firstMinBtn = document.getElementById("25min");
+const secondMinBtn = document.getElementById("50min");
 
-let time = 25*60;
+let time = 25 * 60;
+
+let standardTime = null;
 
 let interval = null;
 
@@ -28,9 +32,27 @@ function updateTimer() {
   timer.innerText = `${minutes}:${seconds}`;
 }
 
+firstMinBtn.addEventListener("click", function () {
+
+  clearInterval(interval);
+  interval = null;
+  time = 25 * 60;
+  standardTime = 25;
+  updateTimer()
+
+})
+
+secondMinBtn.addEventListener("click", function () {
+  clearInterval(interval);
+  interval = null;
+  time = 50 * 60;
+  standardTime = 50;
+  updateTimer()
+})
+
 startBtn.addEventListener("click", function () {
 
-  if(interval !== null) {
+  if (interval !== null) {
     return;
   }
 
@@ -57,13 +79,18 @@ resetBtn.addEventListener("click", function () {
   clearInterval(interval);
   interval = null;
 
-  time = 25 * 60;
+  if (standardTime == 50) {
+    time = 50 * 60
+  }
 
+  else {
+    time = 25 * 60;
+  };
   updateTimer();
 
 });
 
-pauseBtn.addEventListener("click", function() {
+pauseBtn.addEventListener("click", function () {
 
   clearInterval(interval);
   interval = null;

@@ -43,6 +43,13 @@ h1 {
   justify-content: center;
 }
 
+.time-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
 button {
   padding: 10px 16px;
   border: none;
